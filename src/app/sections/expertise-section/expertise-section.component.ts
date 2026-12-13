@@ -60,15 +60,44 @@ export class ExpertiseSectionComponent {
       iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuredevops/azuredevops-original.svg'
     },
     { name: 'GitHub Actions', iconSlug: 'githubactions', group: 'DevOps', accent: '#2088ff' },
-    { name: 'Elasticsearch', iconSlug: 'elasticsearch', group: 'DevOps', accent: '#00bfb3' },
-    { name: 'Kibana', iconSlug: 'kibana', group: 'DevOps', accent: '#f04e98' }
+    { name: 'Kubernetes', iconSlug: 'kubernetes', group: 'DevOps', accent: '#326ce5' },
+    { name: 'Helm', iconSlug: 'helm', group: 'DevOps', accent: '#0f1689' },
+    {
+      name: 'Azure Key Vault',
+      iconSlug: 'azure',
+      group: 'DevOps',
+      accent: '#0078d7',
+      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-original.svg'
+    },
+    { name: 'Elasticsearch', iconSlug: 'elasticsearch', group: 'Observability', accent: '#00bfb3' },
+    { name: 'Kibana', iconSlug: 'kibana', group: 'Observability', accent: '#f04e98' },
+    { name: 'OpenTelemetry', iconSlug: 'opentelemetry', group: 'Observability', accent: '#8f74ec' },
+    { name: 'Grafana', iconSlug: 'grafana', group: 'Observability', accent: '#f46800' },
+    { name: 'Claude Code', iconSlug: 'claude', group: 'AI-Assisted Engineering', accent: '#d97757' },
+    { name: 'Cursor', iconSlug: 'cursor', group: 'AI-Assisted Engineering', accent: '#9a9a9a' },
+    {
+      name: 'Agentic Workflows',
+      iconSlug: 'agentic',
+      group: 'AI-Assisted Engineering',
+      accent: '#9b8dd6',
+      iconUrl: '/icons/tech-agentic.svg'
+    },
+    {
+      name: 'Context Engineering',
+      iconSlug: 'context',
+      group: 'AI-Assisted Engineering',
+      accent: '#74bde9',
+      iconUrl: '/icons/tech-context.svg'
+    }
   ];
 
   protected readonly groupOrder: string[] = [
     'Backend',
     'Frontend',
     'Databases',
-    'DevOps'
+    'DevOps',
+    'Observability',
+    'AI-Assisted Engineering'
   ];
 
   protected iconUrl(slug: string, accent: string, fallbackUrl?: string): string {

@@ -55,6 +55,8 @@ export class ProjectsSectionComponent {
     Angular: '#dd0031',
     'GitHub Actions': '#2088ff',
     Elasticsearch: '#00bfb3',
+    Helm: '#0f1689',
+    'Azure Key Vault': '#0078d7',
     Kibana: '#f04e98'
   };
 
@@ -65,10 +67,13 @@ export class ProjectsSectionComponent {
         'Contributing to Treva, a digital travel marketplace that brings airport passenger services such as Lounge, Meet & Greet, Fast Track, Rent a Car and Airport Transfer together on a single platform for a seamless end-to-end journey.',
       descriptionLink: { label: 'Treva', url: 'https://www.trevaworld.com' },
       details: [
-        'Contribute to the architecture, design, and development of backend services within a distributed microservices system.',
-        'Build scalable, event-driven microservices using .NET, ABP Framework, RabbitMQ, Redis, and PostgreSQL.',
-        'Deliver end-to-end features across backend services and Angular-based user interfaces.',
-        'Support containerized deployments and CI/CD processes using Docker, Kubernetes, and Azure DevOps.'
+        'Develop and maintain event-driven microservices within a 40+ service architecture using .NET, ABP Framework, RabbitMQ, Redis, and PostgreSQL.',
+        'Own the backend of the payment service, including the end-to-end Craftgate integration that replaced Masterpass and Moka.',
+        'Build and maintain integrations with airport service providers such as fast track, lounge, meet & greet, and car park services.',
+        'Improve reliability and security with API gateway rate limiting, RabbitMQ retry and error-handling strategies, and secret management in Azure Key Vault.',
+        'Deploy with Docker on Kubernetes across Azure (AKS) and on-premise environments, including managing the on-premise clusters.',
+        'Deliver end-to-end features across backend services and the Angular frontend, and contribute to CI/CD pipelines using Azure DevOps and Helm.',
+        'Use AI-assisted development tools and custom agent workflows to speed up development and documentation while keeping code quality high.'
       ],
       iconUrl: '/icons/project-treva.svg',
       iconColor: '#4fb0c6',
@@ -86,19 +91,22 @@ export class ProjectsSectionComponent {
         'Kibana',
         'Docker',
         'Kubernetes',
+        'Helm',
+        'Azure Key Vault',
         'Azure DevOps'
       ]
     },
     {
       name: 'Digital Logistics Platform',
       description:
-        'Contributed to a large-scale, high-traffic, microservices-based logistics platform within a complex distributed system.',
+        'Contributed to a large-scale, high-traffic logistics platform built as 10+ microservices, working primarily on the Auction and Contract domains within an Agile/Scrum team.',
       details: [
         'Developed and maintained backend services using DDD, Clean Architecture, and CQRS principles.',
         'Designed event-driven communication between distributed services using RabbitMQ.',
         'Implemented distributed caching with Redis and optimized data access using EF Core.',
         'Worked with PostgreSQL, MSSQL, and MongoDB across different domain services.',
-        'Maintained Docker-based development environments and Azure DevOps CI/CD pipelines.'
+        'Maintained Docker-based development environments and Azure DevOps CI/CD pipelines.',
+        'Contributed to migrating domain services from MSSQL to PostgreSQL to standardize the data platform.'
       ],
       iconUrl: '/icons/project-logistics.svg',
       iconColor: '#cf7d3b',
@@ -121,7 +129,7 @@ export class ProjectsSectionComponent {
       ],
       iconUrl: '/icons/project-workflow.svg',
       iconColor: '#63bd42',
-      company: 'OriginZero Technologies',
+      company: 'Anaks R&D',
       period: '2021 — 2024',
       stack: [
         'Node.js',
@@ -147,13 +155,14 @@ export class ProjectsSectionComponent {
         'Worked directly with customers to understand their business processes and turn them into software solutions.',
         'Developed backend services and user-friendly interfaces for daily business operations.',
         'Integrated applications with Logo Software to support connected and consistent business processes.',
-        'Contributed to product research by identifying customer needs and industry trends.'
+        'Contributed to product research by identifying customer needs and industry trends.',
+        'Designed and developed IoT applications using Node.js, React, and MongoDB.'
       ],
       iconUrl: '/icons/project-erp.svg',
       iconColor: '#9b8dd6',
       company: 'Anaks R&D',
-      period: '2020 — 2024',
-      stack: ['.NET', 'React', 'Angular', 'Node.js', 'MSSQL', 'PostgreSQL']
+      period: '2020 — 2021',
+      stack: ['.NET', 'React', 'Angular', 'Node.js', 'MSSQL', 'PostgreSQL', 'MongoDB']
     },
     {
       name: 'Production Tracking & Control Systems',
