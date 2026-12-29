@@ -23,7 +23,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
     iconUrl: '/icons/mail.svg'
   },
   {
-    label: 'Download CV',
+    label: 'View CV',
     href: '/resume.html',
     iconSlug: 'resume',
     iconUrl: '/icons/resume.svg',
@@ -32,7 +32,7 @@ export const PROFILE_LINKS: ProfileLink[] = [
 ];
 
 /* The footer repeats the ways to reach out; the CV already lives in the nav and the hero. */
-export const CONTACT_LINKS: ProfileLink[] = PROFILE_LINKS.filter((link) => link.label !== 'Download CV');
+export const CONTACT_LINKS: ProfileLink[] = PROFILE_LINKS.filter((link) => link.label !== 'View CV');
 
 export function profileIconUrl(slug: string, fallbackUrl?: string): string {
   if (fallbackUrl) {

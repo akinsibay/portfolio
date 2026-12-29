@@ -1,11 +1,11 @@
 import { Component } from '@angular/core';
-import { RevealDirective } from '../../shared/reveal.directive';
+import { HeroSceneComponent } from '../../components/hero-scene/hero-scene.component';
 import { PROFILE_LINKS, profileIconUrl } from '../../shared/profile-links';
 
 @Component({
   selector: 'app-about-section',
   standalone: true,
-  imports: [RevealDirective],
+  imports: [HeroSceneComponent],
   templateUrl: './about-section.component.html',
   styleUrl: './about-section.component.scss'
 })

@@ -1,0 +1,82 @@
+<section class="section-frame career" id="career" aria-labelledby="career-title">
+  <div class="container">
+    <div class="section-head" appReveal>
+      <h2 id="career-title" class="section-heading">Career</h2>
+    </div>
+
+    <p class="section-description" appReveal="60">
+      From industrial automation on the shop floor to aviation and travel at scale.
+    </p>
+
+    <div class="stage">
+      <span class="sun" aria-hidden="true"></span>
+
+      <!-- Stretched to the stage, so x = 100, 300 … 900 always lands on a column centre. -->
+      <svg class="land land-far" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-2000 330C-900 250 -400 380 0 300S420 190 640 236 980 90 1240 150 2200 210 3000 120V460H-2000Z" />
+      </svg>
+
+      <ol class="stations">
+        @for (stop of stops; track stop.period; let i = $index) {
+        <li class="station" [class.is-current]="stop.current" [class.continues]="continuesCompany(i)">
+          <svg class="landmark" viewBox="0 0 80 120" aria-hidden="true">
+            @switch (stop.landmark) {
+            @case ('factory') {
+            <path d="M4 120V66L24 48V66L44 48V66L64 48V120ZM60 24H70V120H60Z" />
+            <path class="glow" d="M13 78H23V90H13ZM33 78H43V90H33Z" />
+            }
+            @case ('office') {
+            <path d="M14 48H62V120H14Z" />
+            <path class="glow" d="M22 57H31V66H22ZM45 57H54V66H45ZM22 74H31V83H22ZM45 74H54V83H45Z" />
+            }
+            @case ('tall-office') {
+            <path d="M4 66H30V120H4ZM26 16H70V120H26Z" />
+            <path class="glow" d="M34 25H43V34H34ZM53 25H62V34H53ZM34 42H43V51H34ZM53 42H62V51H53ZM34 59H43V68H34ZM53 59H62V68H53Z" />
+            }
+            @case ('port') {
+            <path d="M0 28H78V33H0ZM16 33H21V120H16ZM58 33H63V120H58ZM21 62H58V66H21ZM38 33H40V44H38Z" />
+            <path class="glow" d="M29 44H49V54H29ZM27 74H52V86H27Z" />
+            }
+            @case ('tower') {
+            <path d="M34 46H46L49 120H31ZM20 46L25 24H55L60 46ZM22 17H58V22H22ZM39 4H41V18H39Z" />
+            <path class="glow" d="M27 40L30 29H50L53 40Z" />
+            }
+            }
+          </svg>
+
+          <article class="station-card">
+            <p class="card-when">
+              <span class="card-period">{{ stop.period }}</span>
+              <span class="card-duration">{{ stop.duration }}</span>
+            </p>
+
+            <h3 class="card-role">{{ stop.role }}</h3>
+
+            <p class="card-company">
+              @if (continuesCompany(i)) {
+              <span class="promo-mark" aria-hidden="true">↳</span>
+              }
+              <span class="company-name">{{ stop.company }}</span>
+              <span class="meta-sep" aria-hidden="true">·</span>
+              <span>{{ stop.location }}</span>
+            </p>
+
+            <p class="card-note">{{ stop.note }}</p>
+          </article>
+
+          <span class="node" aria-hidden="true"></span>
+        </li>
+        }
+      </ol>
+
+      <svg class="land land-near" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-2000 440H-300C-100 436 0 408 100 390S240 366 300 352 440 330 500 314 640 290 700 272 840 246 900 228 1100 196 1300 200H3000V460H-2000Z" />
+        <path class="road" d="M100 390C160 380 240 366 300 352S440 330 500 314 640 290 700 272 840 246 900 228" />
+      </svg>
+
+      <svg class="land land-front" viewBox="0 0 1000 460" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M-2000 440C-1000 400 -500 450 0 436S460 400 720 418 1200 372 1500 390 2400 430 3000 400V462H-2000Z" />
+      </svg>
+    </div>
+  </div>
+</section>

@@ -5,25 +5,33 @@
   <title>Akın Şibay | Senior Software Engineer</title>
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#151515">
+  <meta name="theme-color" content="#e9ebef">
+  <script>
+    // Runs before first paint so a stored dark choice never flashes light.
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#1a1c20';
+      }
+    } catch {}
+  </script>
   <meta
     name="description"
     content="Senior software engineer building scalable services, distributed systems, and modern web applications."
   >
 
-  <!-- Link previews on LinkedIn, Slack, WhatsApp and X. Swap the relative paths for absolute
-       https://<domain>/... URLs once the site has one; some scrapers refuse to resolve relative ones. -->
+  <!-- Link previews; the URLs stay absolute because some scrapers refuse to resolve relative ones. -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Akın Şibay | Senior Software Engineer">
   <meta
     property="og:description"
     content="Senior software engineer building scalable services, distributed systems, and modern web applications."
   >
-  <meta property="og:image" content="/og-image.jpg">
+  <meta property="og:image" content="https://www.akinsibay.com/og-image.jpg">
   <meta property="og:image:width" content="600">
   <meta property="og:image:height" content="600">
   <meta property="og:image:alt" content="Akın Şibay">
-  <meta property="og:url" content="/">
+  <meta property="og:url" content="https://www.akinsibay.com/">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Akın Şibay | Senior Software Engineer">
@@ -31,7 +39,7 @@
     name="twitter:description"
     content="Senior software engineer building scalable services, distributed systems, and modern web applications."
   >
-  <meta name="twitter:image" content="/og-image.jpg">
+  <meta name="twitter:image" content="https://www.akinsibay.com/og-image.jpg">
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="icon" href="favicon.ico" sizes="32x32">
@@ -39,7 +47,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Rendered by Angular, so the browser cannot discover it while parsing the shell. -->
   <link rel="preload" as="image" href="profile.webp" fetchpriority="high">
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&family=Inter:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <app-root></app-root>

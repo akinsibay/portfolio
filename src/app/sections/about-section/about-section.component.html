@@ -1,47 +1,40 @@
-<section class="about" id="about" aria-label="About">
-  <div class="hero">
-    <div class="container hero-inner">
-      <div class="hero-intro" appReveal>
+<section class="hero" id="about" aria-label="About">
+  <app-hero-scene />
+
+  <div class="container hero-inner">
+    <div class="hero-who">
+      <img class="hero-photo" [src]="profileImage" alt="" fetchpriority="high" decoding="async">
+      <div>
         <h1 class="hero-name">Akın Şibay</h1>
-
-        <p class="hero-role">
-          <span class="role-rule" aria-hidden="true"></span>
-          Senior Software Engineer
-        </p>
-
-        <nav class="hero-links" aria-label="Profile links">
-          @for (link of links; track link.href) {
-          <a class="btn" [class.btn-primary]="link.label === 'Download CV'" [class.btn-secondary]="link.label !== 'Download CV'"
-            [class.resume-pill]="link.label === 'Download CV'" [href]="link.href"
-            [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noreferrer' : null"
-            [attr.aria-label]="link.label">
-            <img [src]="iconUrl(link.iconSlug, link.iconUrl)" alt="" aria-hidden="true" loading="lazy" decoding="async">
-            <span>{{ link.label }}</span>
-          </a>
-          }
-        </nav>
-      </div>
-
-      <div class="hero-portrait" appReveal="80">
-        <img class="hero-photo" [src]="profileImage" alt="Akın Şibay portrait" fetchpriority="high" decoding="async">
+        <p class="hero-role">Senior Software Engineer</p>
       </div>
     </div>
 
-    <div class="container about-copy" appReveal="60">
+    <p class="hero-statement">Building systems that stay reliable as they grow</p>
+
+    <div class="hero-copy">
       <p class="about-body about-body-primary">
-        Hi, I'm <span class="name-highlight">Akın Şibay</span>, a Senior Software Engineer specializing in
-        distributed, microservices-based systems built with modern
+        I build distributed, microservices-based systems with modern
         <span class="tech-dotnet">.NET</span> and
-        <span class="tech-javascript">JavaScript</span> technologies. I've delivered them across aviation &amp;
-        travel, logistics, and industrial automation, with a consistent focus on clean architecture, code quality,
-        and long-term maintainability — and on owning features end to end, from backend services to the interface.
+        <span class="tech-javascript">JavaScript</span> technologies, across aviation &amp; travel, logistics, and
+        industrial automation.
       </p>
       <p class="about-body">
-        I translate product requirements into systems that stay reliable and straightforward to operate as they
-        grow. AI-assisted engineering workflows are a regular part of that process: they shorten the path from idea
-        to working software without lowering the quality bar. I do my best work on teams that share knowledge
-        openly and keep learning together.
+        I own features end to end, from backend services to the interface, with a focus on clean architecture and
+        long-term maintainability. AI-assisted workflows help me deliver faster without lowering the quality bar.
       </p>
     </div>
+
+      <nav class="hero-links" aria-label="Profile links">
+        @for (link of links; track link.href) {
+        <a class="btn" [class.btn-primary]="link.label === 'View CV'" [class.btn-secondary]="link.label !== 'View CV'"
+          [class.resume-pill]="link.label === 'View CV'" [href]="link.href"
+          [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noreferrer' : null"
+          [attr.aria-label]="link.label">
+          <img [src]="iconUrl(link.iconSlug, link.iconUrl)" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <span>{{ link.label }}</span>
+        </a>
+        }
+      </nav>
   </div>
 </section>

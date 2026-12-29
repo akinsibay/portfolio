@@ -8,25 +8,19 @@
       Technologies I’ve used extensively to build and maintain production software.
     </p>
 
-    <div class="category-list">
-      @for (group of groupedCards(); track group.title; let g = $index) {
-      <section class="category-block" [attr.aria-label]="group.title + ' technologies'" [appReveal]="40 + g * 60">
-        <div class="category-head">
-          <h3 class="category-title">{{ group.title }}</h3>
-          <span class="category-count" aria-hidden="true">{{ group.cards.length }}</span>
-        </div>
+    <div class="category-list" appReveal="100">
+      @for (group of groupedCards(); track group.title) {
+      <section class="category-row" [attr.aria-label]="group.title + ' technologies'">
+        <h3 class="category-title">{{ group.title }}</h3>
 
-        <div class="tech-grid" role="list">
+        <ul class="tech-list">
           @for (card of group.cards; track trackByName($index, card)) {
-          <article class="tech-card" role="listitem" [style.--tech-accent]="card.accent">
-            <div class="icon-wrap">
-              <img [src]="iconUrl(card.iconSlug, card.accent, card.iconUrl)" alt="" aria-hidden="true" loading="lazy"
-                decoding="async">
-            </div>
-            <h4>{{ card.name }}</h4>
-          </article>
+          <li class="tech-item" [style.--icon-color]="accent(card)">
+            <span class="tech-icon" [style.--icon-url]="'url(' + iconUrl(card) + ')'" aria-hidden="true"></span>
+            <span>{{ card.name }}</span>
+          </li>
           }
-        </div>
+        </ul>
       </section>
       }
     </div>

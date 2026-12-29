@@ -1,31 +1,42 @@
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Surfaces — warm near-black, flat. No glows, no gradients. */
-  --bg: #151515;
-  --surface-1: #1c1c1b;
-  --surface-2: #20201f;
-  --surface-3: #262622;
-  --surface-hover: #2b2b28;
+  /* Surfaces — cool light grey, flat. No glows, no gradients. */
+  --bg: #e9ebef;
+  --surface-1: #f4f5f7;
+  --surface-2: #fafbfc;
+  --surface-3: #f1f2f4;
+  --surface-hover: color-mix(in srgb, var(--accent) 13%, var(--bg));
 
   /* Lines */
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --line-soft: rgba(255, 255, 255, 0.06);
+  --line: rgba(23, 24, 28, 0.13);
+  --line-strong: rgba(23, 24, 28, 0.22);
+  --line-soft: rgba(23, 24, 28, 0.08);
 
   /* Type */
-  --text-0: #f0efec;
-  --text-1: #c3c2b7;
-  --text-2: #a5a49a;
-  --text-3: #8c8b82;
+  --text-0: #17181c;
+  --text-1: #393a3e;
+  --text-2: #555a64;
+  --text-3: #5b606a;
 
-  /* One brand accent; --clay-deep is its pressed/hover state. */
-  --clay: #bc8a5f;
-  --clay-deep: #ad7d53;
+  /* One brand accent; --accent-deep is its pressed/hover state. */
+  --accent: #0e5a68;
+  --accent-deep: #0f4f5c;
+  --on-accent: #ffffff;
 
-  --font-serif: 'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif;
+  /* Large accent areas: the footer band and the hill that runs into it. */
+  --band: #0e5a68;
+  --on-band: #ffffff;
+
+  --shadow-lift: 0 8px 20px rgba(23, 24, 28, 0.1);
+
+  --scrollbar: #b4b9c3;
+
+  /* The shared icon set is near-white; these recolour it per button. */
+  --icon-on-accent: none;
+  --icon-on-surface: brightness(0) saturate(100%) opacity(0.85);
+
   --font-sans: 'Inter', ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'Geist Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -36,6 +47,38 @@
   --nav-height: 57px;
 
   --ease-out: cubic-bezier(0, 0, 0.2, 1);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* Surfaces — graphite */
+  --bg: #1a1c20;
+  --surface-1: #1f2126;
+  --surface-2: #23262c;
+  --surface-3: #2a2e35;
+
+  --line: rgba(236, 238, 240, 0.12);
+  --line-strong: rgba(236, 238, 240, 0.22);
+  --line-soft: rgba(236, 238, 240, 0.07);
+
+  --text-0: #eceef0;
+  --text-1: #cdd1d6;
+  --text-2: #a3a8b0;
+  --text-3: #979da6;
+
+  --accent: #62c6d2;
+  --accent-deep: #8ddae3;
+  --on-accent: #10262b;
+
+  --band: #12505c;
+
+  --shadow-lift: 0 8px 20px rgba(0, 0, 0, 0.4);
+
+  --scrollbar: #4a505a;
+
+  --icon-on-accent: brightness(0) saturate(100%) opacity(0.85);
+  --icon-on-surface: none;
 }
 
 * {
@@ -61,7 +104,7 @@ body {
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--clay) 40%, transparent);
+  background: color-mix(in srgb, var(--accent) 40%, transparent);
   color: var(--text-0);
 }
 
@@ -82,7 +125,7 @@ img {
 
 .section-frame {
   position: relative;
-  padding-block: clamp(1.75rem, 3vw, 2.5rem);
+  padding-block: clamp(1.75rem, 3vw, 2rem);
 }
 
 .section-head {
@@ -91,9 +134,9 @@ img {
 
 .section-heading {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.75rem, 3vw, 2.25rem);
-  font-weight: 400;
+  font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: var(--text-0);
@@ -155,19 +198,19 @@ img {
 }
 
 .btn-primary {
-  background: var(--clay);
-  color: #1a120e;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 .btn-primary:hover,
 .btn-primary:focus-visible {
-  background: var(--clay-deep);
+  background: var(--accent-deep);
 }
 
 .btn-secondary {
-  background: var(--surface-3);
+  background: var(--surface-2);
   color: var(--text-0);
-  border-color: var(--line-soft);
+  border-color: var(--line);
 }
 
 .btn-secondary:hover,
@@ -184,7 +227,7 @@ img {
 
 .btn-outline:hover,
 .btn-outline:focus-visible {
-  background: var(--surface-3);
+  background: var(--surface-hover);
 }
 
 /* ---------- Scroll reveal (kept subtle) ---------- */
@@ -220,11 +263,16 @@ img {
   }
 }
 
+/* An open dialog owns the viewport; the page behind it must not scroll. */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 /* ---------- Focus states ---------- */
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--clay);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -232,7 +280,7 @@ button:focus-visible {
 
 * {
   scrollbar-width: thin;
-  scrollbar-color: #3a3a37 transparent;
+  scrollbar-color: var(--scrollbar) transparent;
 }
 
 ::-webkit-scrollbar {
@@ -245,12 +293,15 @@ button:focus-visible {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3a3a37;
+  background: var(--scrollbar);
   border-radius: 999px;
   border: 3px solid var(--bg);
 }
 
-/* Light button on a dark page: the shared icon set is light, so flip it here. */
 .btn-primary img {
-  filter: brightness(0) saturate(100%) opacity(0.85);
+  filter: var(--icon-on-accent);
+}
+
+.btn-secondary img {
+  filter: var(--icon-on-surface);
 }

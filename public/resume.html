@@ -4,22 +4,44 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Akın Şibay | Resume</title>
-  <meta name="theme-color" content="#151515">
+  <meta name="theme-color" content="#e9ebef">
+  <script>
+    // Runs before first paint so a stored dark choice never flashes light.
+    try {
+      if (localStorage.getItem('theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.querySelector('meta[name="theme-color"]').content = '#1a1c20';
+      }
+    } catch {}
+  </script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
     :root {
-      color-scheme: dark;
-      --bg: #151515;
-      --surface-2: #20201f;
-      --line: rgba(255, 255, 255, 0.1);
-      --text-0: #f0efec;
-      --text-2: #a5a49a;
-      --clay: #bc8a5f;
-      --clay-deep: #ad7d53;
+      color-scheme: light;
+      --bg: #e9ebef;
+      --surface-2: #fafbfc;
+      --line: rgba(23, 24, 28, 0.13);
+      --text-0: #17181c;
+      --text-2: #555a64;
+      --accent: #0e5a68;
+      --accent-deep: #0f4f5c;
+      --on-accent: #ffffff;
       --nav-height: 57px;
+    }
+
+    [data-theme='dark'] {
+      color-scheme: dark;
+      --bg: #1a1c20;
+      --surface-2: #23262c;
+      --line: rgba(236, 238, 240, 0.12);
+      --text-0: #eceef0;
+      --text-2: #a3a8b0;
+      --accent: #62c6d2;
+      --accent-deep: #8ddae3;
+      --on-accent: #10262b;
     }
 
     * {
@@ -47,9 +69,8 @@
     }
 
     .title {
-      font-family: 'Source Serif 4', ui-serif, Georgia, 'Times New Roman', serif;
       font-size: 1.2rem;
-      font-weight: 400;
+      font-weight: 600;
       letter-spacing: -0.01em;
       line-height: 1;
     }
@@ -85,17 +106,17 @@
     }
 
     .open {
-      background: var(--clay);
-      color: #1a120e;
+      background: var(--accent);
+      color: var(--on-accent);
     }
 
     .open:hover,
     .open:focus-visible {
-      background: var(--clay-deep);
+      background: var(--accent-deep);
     }
 
     a:focus-visible {
-      outline: 2px solid var(--clay);
+      outline: 2px solid var(--accent);
       outline-offset: 2px;
     }
 
@@ -117,6 +138,10 @@
       }
     }
   </style>
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
   <header class="topbar">

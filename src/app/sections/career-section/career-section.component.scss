@@ -1,0 +1,287 @@
+:host {
+  display: block;
+}
+
+.career {
+  overflow: hidden;
+  padding-bottom: 0;
+}
+
+/* ---------- Landscape ---------- */
+
+.stage {
+  position: relative;
+  height: 520px;
+}
+
+.land {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 460px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.land-far {
+  fill: color-mix(in srgb, var(--accent) 11%, var(--bg));
+}
+
+.land-near {
+  z-index: 1;
+  fill: color-mix(in srgb, var(--accent) 27%, var(--bg));
+}
+
+/* Same colour as the footer band, so the ground runs straight into it. */
+.land-front {
+  z-index: 1;
+  fill: var(--band);
+}
+
+.road {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3px;
+  vector-effect: non-scaling-stroke;
+}
+
+.sun {
+  position: absolute;
+  left: 62%;
+  top: 120px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: color-mix(in srgb, #ffad80 38%, var(--bg));
+}
+
+/* ---------- Stops ---------- */
+
+.stations {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* --ground is where the near hill passes under each column centre. */
+.station {
+  --ground: 450px;
+  position: relative;
+}
+
+.station:nth-child(2) {
+  --ground: 412px;
+}
+
+.station:nth-child(3) {
+  --ground: 374px;
+}
+
+.station:nth-child(4) {
+  --ground: 332px;
+}
+
+.station:nth-child(5) {
+  --ground: 288px;
+}
+
+/* The base sinks behind the near hill, which hides the slope. */
+.landmark {
+  position: absolute;
+  left: calc(50% + 14px);
+  top: calc(var(--ground) - 92px);
+  width: 72px;
+  height: 108px;
+  fill: color-mix(in srgb, var(--accent) 55%, var(--bg));
+}
+
+.glow {
+  fill: color-mix(in srgb, #ffd54a 55%, var(--bg));
+}
+
+/* Lit windows turn olive when mixed this far into graphite. */
+:host-context([data-theme='dark']) .glow {
+  fill: color-mix(in srgb, #ffd54a 85%, var(--bg));
+}
+
+.node {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: var(--ground);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: var(--surface-2);
+  border: 3px solid var(--accent);
+}
+
+.station.continues .node {
+  width: 11px;
+  height: 11px;
+}
+
+.station.is-current .node {
+  width: 18px;
+  height: 18px;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 24%, transparent);
+}
+
+/* ---------- Signs ---------- */
+
+.station-card {
+  position: absolute;
+  z-index: 2;
+  left: 6px;
+  right: 6px;
+  bottom: calc(100% - var(--ground) + 100px);
+  padding: 0.8rem 0.9rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--surface-2);
+}
+
+/* The post that plants a sign at its stop. */
+.station-card::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 100px;
+  transform: translateX(-50%);
+  background: var(--accent);
+}
+
+.card-when {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.4rem;
+}
+
+.card-period {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.card-duration {
+  flex-basis: 100%;
+  font-size: 0.74rem;
+  color: var(--text-2);
+}
+
+.card-role {
+  margin: 0.3rem 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text-0);
+}
+
+.card-company {
+  margin: 0.25rem 0 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 0.3rem;
+  font-size: 0.8rem;
+  color: var(--text-2);
+}
+
+.promo-mark {
+  color: var(--accent);
+}
+
+.company-name {
+  color: var(--text-1);
+  font-weight: 600;
+}
+
+.card-note {
+  margin: 0.45rem 0 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ---------- Narrow screens ----------
+   Five signs cannot share one hill on a phone, so they stack along a vertical road
+   and the landscape shrinks to a strip underneath. */
+
+@media (max-width: 1000px) {
+  .stage {
+    height: auto;
+    padding-bottom: 110px;
+  }
+
+  .stations {
+    position: relative;
+    inset: auto;
+    z-index: 2;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .stations::before {
+    content: '';
+    position: absolute;
+    left: 8px;
+    top: 50px;
+    bottom: 50px;
+    width: 3px;
+    background: var(--accent);
+  }
+
+  .station {
+    padding-left: 2rem;
+  }
+
+  .station-card {
+    position: relative;
+    inset: auto;
+    padding-right: 5.5rem;
+  }
+
+  .station-card::after {
+    display: none;
+  }
+
+  .card-duration {
+    flex-basis: auto;
+  }
+
+  .node {
+    left: 9.5px;
+    top: 50%;
+  }
+
+  .landmark {
+    z-index: 3;
+    left: auto;
+    right: 1rem;
+    top: auto;
+    bottom: 1px;
+    width: 48px;
+    height: 72px;
+  }
+
+  .land {
+    height: 200px;
+  }
+
+  .land-near .road,
+  .sun {
+    display: none;
+  }
+}

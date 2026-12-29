@@ -8,8 +8,8 @@
 
 /* ---------- Footer ---------- */
 
-.site-footer {
-  margin-top: clamp(1rem, 3vw, 2rem);
+.footer-cta {
+  background: var(--band);
 }
 
 .footer-cta-inner {
@@ -22,12 +22,12 @@
 
 .footer-prompt {
   margin: 0;
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   font-size: clamp(1.15rem, 2vw, 1.5rem);
-  font-weight: 400;
+  font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.35;
-  color: var(--text-0);
+  color: var(--on-band);
 }
 
 .footer-links {
@@ -35,6 +35,10 @@
   flex-wrap: wrap;
   gap: 0.5rem;
   flex: 0 0 auto;
+}
+
+.footer-links .btn:focus-visible {
+  outline-color: var(--on-band);
 }
 
 .footer-bar {

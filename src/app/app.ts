@@ -1,8 +1,8 @@
 import { Component } from '@angular/core';
 import { SiteNavComponent } from './components/site-nav/site-nav.component';
 import { AboutSectionComponent } from './sections/about-section/about-section.component';
+import { CareerSectionComponent } from './sections/career-section/career-section.component';
 import { ExpertiseSectionComponent } from './sections/expertise-section/expertise-section.component';
-import { FocusSectionComponent } from './sections/focus-section/focus-section.component';
 import { ProjectsSectionComponent } from './sections/projects-section/projects-section.component';
 import { CONTACT_LINKS, profileIconUrl } from './shared/profile-links';
 
@@ -12,8 +12,8 @@ import { CONTACT_LINKS, profileIconUrl } from './shared/profile-links';
     SiteNavComponent,
     AboutSectionComponent,
     ProjectsSectionComponent,
-    FocusSectionComponent,
-    ExpertiseSectionComponent
+    ExpertiseSectionComponent,
+    CareerSectionComponent
   ],
   templateUrl: './app.html',
   styleUrl: './app.scss'

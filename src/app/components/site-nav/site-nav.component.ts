@@ -1,4 +1,5 @@
-import { Component, NgZone, OnDestroy, OnInit, signal } from '@angular/core';
+import { Component, NgZone, OnDestroy, OnInit, inject, signal } from '@angular/core';
+import { ThemeService } from '../../shared/theme.service';
 
 interface NavLink {
   label: string;
@@ -17,10 +18,13 @@ export class SiteNavComponent implements OnInit, OnDestroy {
   protected readonly navLinks: NavLink[] = [
     { label: 'About', href: '#about' },
     { label: 'Projects', href: '#projects' },
-    { label: 'Focus', href: '#focus' },
     { label: 'Technologies', href: '#expertise' },
-    { label: 'Download CV', href: '/resume.html', external: true, isCta: true }
+    { label: 'Career', href: '#career' },
+    { label: 'View CV', href: '/resume.html', external: true, isCta: true }
   ];
+
+  private readonly themeService = inject(ThemeService);
+  protected readonly theme = this.themeService.theme;
 
   protected readonly activeHref = signal<string>('#about');
   protected readonly scrolled = signal(false);
@@ -47,6 +51,10 @@ export class SiteNavComponent implements OnInit, OnDestroy {
       window.cancelAnimationFrame(this.rafId);
       this.rafId = null;
     }
+  }
+
+  protected toggleTheme(): void {
+    this.themeService.toggle();
   }
 
   private observeSections(): void {
