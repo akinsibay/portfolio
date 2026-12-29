@@ -102,11 +102,11 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Developed and maintained backend services using DDD, Clean Architecture, and CQRS principles.',
       'Designed event-driven communication between distributed services using RabbitMQ.',
       'Implemented distributed caching with Redis and optimized data access using EF Core.',
-      'Worked with PostgreSQL, MSSQL, and MongoDB across different domain services.',
+      'Worked with PostgreSQL, SQL Server, and MongoDB across different domain services.',
       'Maintained Docker-based development environments and Azure DevOps CI/CD pipelines.',
-      'Contributed to migrating domain services from MSSQL to PostgreSQL to standardize the data platform.'
+      'Contributed to migrating domain services from SQL Server to PostgreSQL to standardize the data platform.'
     ],
-    stack: ['.NET', 'PostgreSQL', 'MSSQL', 'MongoDB', 'RabbitMQ', 'Redis', 'Docker', 'Azure DevOps'],
+    stack: ['.NET', 'PostgreSQL', 'SQL Server', 'MongoDB', 'RabbitMQ', 'Redis', 'Docker', 'Azure DevOps'],
     iconUrl: '/icons/project-logistics.svg',
     iconColor: '#cf7d3b'
   },
@@ -155,14 +155,14 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     summary:
       'ERP and business management applications for industrial companies, including integrations with Logo Software and customer-specific workflows.',
     details: [
-      'Built small to medium-scale ERP applications using .NET, React, Angular, MSSQL, and PostgreSQL.',
+      'Built small to medium-scale ERP applications using .NET, React, Angular, SQL Server, and PostgreSQL.',
       'Worked directly with customers to understand their business processes and turn them into software solutions.',
       'Developed backend services and user-friendly interfaces for daily business operations.',
       'Integrated applications with Logo Software to support connected and consistent business processes.',
       'Contributed to product research by identifying customer needs and industry trends.',
       'Designed and developed IoT applications using Node.js, React, and MongoDB.'
     ],
-    stack: ['.NET', 'React', 'Angular', 'Node.js', 'MSSQL', 'PostgreSQL', 'MongoDB'],
+    stack: ['.NET', 'React', 'Angular', 'Node.js', 'SQL Server', 'PostgreSQL', 'MongoDB'],
     iconUrl: '/icons/project-erp.svg',
     iconColor: '#9b8dd6'
   },
@@ -181,10 +181,10 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Developed full-stack applications for traceability, production monitoring, process management, and reporting.',
       'Integrated software systems with field devices to collect and process production data.',
       'Built backend and frontend features using .NET, Node.js, React, Angular, and WebSocket.',
-      'Managed production data using MSSQL and PostgreSQL.',
+      'Managed production data using SQL Server and PostgreSQL.',
       'Delivered enterprise projects for clients including Tofaş, Ford Otosan, Accuride, Rözmaş, and Orhan Automotive.'
     ],
-    stack: ['.NET', 'React', 'Node.js', 'Angular', 'MSSQL', 'PostgreSQL', 'RabbitMQ', 'Azure DevOps', 'WebSocket'],
+    stack: ['.NET', 'React', 'Node.js', 'Angular', 'SQL Server', 'PostgreSQL', 'RabbitMQ', 'Azure DevOps', 'WebSocket'],
     iconUrl: '/icons/project-factory.svg',
     iconColor: '#6fa0c9'
   },
@@ -222,9 +222,9 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Created interactive mechanical schematics that help teams locate and troubleshoot faults quickly.',
       'Implemented shift-based cycle time reports with direct export to Microsoft Excel.',
       'Added spare parts inventory tracking and historical alarm logging to help minimize line downtime.',
-      'Worked with PLC communication over TCP/IP and RS-485, and with production data in MSSQL.'
+      'Worked with PLC communication over TCP/IP and RS-485, and with production data in SQL Server.'
     ],
-    stack: ['.NET Framework', 'C#', 'SCADA', 'PLC', 'MSSQL', 'TCP/IP', 'RS-485'],
+    stack: ['.NET Framework', 'C#', 'SCADA', 'PLC', 'SQL Server', 'TCP/IP', 'RS-485'],
     links: [{ label: 'Watch the video', url: 'https://www.youtube.com/watch?v=X987cJf5pkM' }],
     iconUrl: '/icons/project-assembly.svg',
     iconColor: '#d4a72c'

@@ -9,7 +9,6 @@ interface TechCard {
   accent: string;
   /** Replaces accents that disappear on the dark surface. */
   accentDark?: string;
-  iconUrl?: string;
 }
 
 interface TechGroup {
@@ -34,8 +33,7 @@ export class ExpertiseSectionComponent {
       iconSlug: 'csharp',
       group: 'Backend',
       accent: '#68217a',
-      accentDark: '#c084cf',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-plain.svg'
+      accentDark: '#c084cf'
     },
     { name: 'Node.js', iconSlug: 'nodedotjs', group: 'Backend', accent: '#5fa04e' },
     { name: 'TypeScript', iconSlug: 'typescript', group: 'Backend', accent: '#3178c6' },
@@ -49,8 +47,7 @@ export class ExpertiseSectionComponent {
       name: 'SQL Server',
       iconSlug: 'microsoftsqlserver',
       group: 'Databases',
-      accent: '#cc2927',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/microsoftsqlserver/microsoftsqlserver-plain.svg'
+      accent: '#cc2927'
     },
     { name: 'MySQL', iconSlug: 'mysql', group: 'Databases', accent: '#33658a', accentDark: '#6ea6cc' },
     { name: 'MongoDB', iconSlug: 'mongodb', group: 'Databases', accent: '#47a248' },
@@ -60,8 +57,7 @@ export class ExpertiseSectionComponent {
       name: 'Azure DevOps',
       iconSlug: 'azuredevops',
       group: 'DevOps',
-      accent: '#0078d7',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azuredevops/azuredevops-original.svg'
+      accent: '#0078d7'
     },
     { name: 'GitHub Actions', iconSlug: 'githubactions', group: 'DevOps', accent: '#2088ff' },
     { name: 'Kubernetes', iconSlug: 'kubernetes', group: 'DevOps', accent: '#326ce5' },
@@ -70,8 +66,7 @@ export class ExpertiseSectionComponent {
       name: 'Azure Key Vault',
       iconSlug: 'azure',
       group: 'DevOps',
-      accent: '#0078d7',
-      iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon/icons/azure/azure-plain.svg'
+      accent: '#0078d7'
     },
     { name: 'Elasticsearch', iconSlug: 'elasticsearch', group: 'Observability', accent: '#00bfb3' },
     { name: 'Kibana', iconSlug: 'kibana', group: 'Observability', accent: '#f04e98' },
@@ -83,15 +78,13 @@ export class ExpertiseSectionComponent {
       name: 'Agentic Workflows',
       iconSlug: 'agentic',
       group: 'AI-Assisted Engineering',
-      accent: '#7565c0',
-      iconUrl: '/icons/tech-agentic.svg'
+      accent: '#7565c0'
     },
     {
       name: 'Context Engineering',
       iconSlug: 'context',
       group: 'AI-Assisted Engineering',
-      accent: '#2f86bd',
-      iconUrl: '/icons/tech-context.svg'
+      accent: '#2f86bd'
     }
   ];
 
@@ -109,7 +102,7 @@ export class ExpertiseSectionComponent {
   }
 
   protected iconUrl(card: TechCard): string {
-    return card.iconUrl ?? `https://cdn.simpleicons.org/${card.iconSlug}`;
+    return `/icons/tech-${card.iconSlug}.svg`;
   }
 
   protected trackByName(_: number, card: TechCard): string {

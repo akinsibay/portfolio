@@ -183,6 +183,7 @@
 /* Narrow phones cannot fit four labels; let the bar scroll instead of the page. */
 @media (max-width: 400px) {
   .nav-links {
+    gap: 0;
     min-width: 0;
     overflow-x: auto;
     scrollbar-width: none;
@@ -195,5 +196,10 @@
 
   .nav-links li {
     flex: 0 0 auto;
+  }
+
+  .nav-link {
+    padding: 0 0.3rem;
+    font-size: 0.78rem;
   }
 }
