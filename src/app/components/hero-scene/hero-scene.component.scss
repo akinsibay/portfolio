@@ -53,9 +53,50 @@
   fill: #cdc3f7;
 }
 
-.crane {
+.livery {
+  fill: #0e5a68;
+}
+
+.trailer {
+  fill: #457a86;
+}
+
+.jet {
+  fill: #f2f4f5;
+}
+
+.wing {
+  fill: #b9c8cd;
+}
+
+.glass {
+  fill: #0f3a44;
+}
+
+.tyre {
+  fill: #0b1f24;
+}
+
+.hub {
+  fill: #cdd6d9;
+}
+
+.rib,
+.gear {
   fill: none;
-  stroke: #104e5a;
+  stroke: #0b1f24;
+  stroke-width: 3;
+}
+
+.rib {
+  stroke-opacity: 0.22;
+}
+
+.ports {
+  fill: none;
+  stroke: #0f3a44;
+  stroke-width: 5;
+  stroke-dasharray: 5 6;
 }
 
 .stem {
@@ -114,8 +155,12 @@
     fill: #1b6473;
   }
 
-  .crane {
-    stroke: #1b6473;
+  .livery {
+    fill: #ef8a5f;
+  }
+
+  .trailer {
+    fill: #3d7682;
   }
 }
 

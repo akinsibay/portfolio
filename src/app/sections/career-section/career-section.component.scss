@@ -100,6 +100,16 @@
   fill: color-mix(in srgb, var(--accent) 55%, var(--bg));
 }
 
+.trailer {
+  fill: color-mix(in srgb, var(--accent) 40%, var(--bg));
+}
+
+/* A truck has no base to sink, so it is lifted onto the road and tilted with it. */
+.on-slope {
+  transform: translateY(-31px) rotate(-11deg);
+  transform-origin: 40px 119px;
+}
+
 .glow {
   fill: color-mix(in srgb, #ffd54a 55%, var(--bg));
 }
@@ -274,6 +284,10 @@
     bottom: 1px;
     width: 48px;
     height: 72px;
+  }
+
+  .on-slope {
+    transform: none;
   }
 
   .land {

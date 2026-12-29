@@ -33,9 +33,15 @@
             <path d="M4 66H30V120H4ZM26 16H70V120H26Z" />
             <path class="glow" d="M34 25H43V34H34ZM53 25H62V34H53ZM34 42H43V51H34ZM53 42H62V51H53ZM34 59H43V68H34ZM53 59H62V68H53Z" />
             }
-            @case ('port') {
-            <path d="M0 28H78V33H0ZM16 33H21V120H16ZM58 33H63V120H58ZM21 62H58V66H21ZM38 33H40V44H38Z" />
-            <path class="glow" d="M29 44H49V54H29ZM27 74H52V86H27Z" />
+            @case ('truck') {
+            <g class="on-slope">
+              <path d="M0 108H78V112H0ZM55 83Q55 81 57 81H69Q71 81 72 83L77 94Q78 95 78 97V110H55Z" />
+              <path class="trailer" d="M0 74H52V107H0Z" />
+              <path class="glow" d="M61 85H68L72 94H61Z" />
+              <circle cx="10" cy="113" r="6" />
+              <circle cx="24" cy="113" r="6" />
+              <circle cx="67" cy="113" r="6" />
+            </g>
             }
             @case ('tower') {
             <path d="M34 46H46L49 120H31ZM20 46L25 24H55L60 46ZM22 17H58V22H22ZM39 4H41V18H39Z" />

@@ -1,4 +1,4 @@
-export type CareerLandmark = 'factory' | 'office' | 'tall-office' | 'port' | 'tower';
+export type CareerLandmark = 'factory' | 'office' | 'tall-office' | 'truck' | 'tower';
 
 export interface CareerStop {
   role: string;
@@ -49,7 +49,7 @@ export const CAREER_STOPS: readonly CareerStop[] = [
     period: 'Dec 2024 — Apr 2026',
     duration: '1 yr 5 mos',
     note: 'Auction and Contract domains on a 10+ service platform.',
-    landmark: 'port'
+    landmark: 'truck'
   },
   {
     role: 'Senior Software Engineer',
