@@ -3,7 +3,6 @@ export type CareerLandmark = 'factory' | 'office' | 'tall-office' | 'truck' | 't
 export interface CareerStop {
   role: string;
   company: string;
-  location: string;
   period: string;
   /** Taken from the CV so the figures never drift from it. */
   duration: string;
@@ -18,7 +17,6 @@ export const CAREER_STOPS: readonly CareerStop[] = [
   {
     role: 'Software Engineer',
     company: 'APRA Engineering',
-    location: 'Bursa',
     period: 'Jul 2018 — Aug 2020',
     duration: '2 yrs 2 mos',
     note: 'Production tracking and traceability for automotive plants.',
@@ -27,7 +25,6 @@ export const CAREER_STOPS: readonly CareerStop[] = [
   {
     role: 'Senior Software Engineer',
     company: 'Anaks R&D',
-    location: 'Bursa',
     period: 'Sep 2020 — Aug 2021',
     duration: '1 yr',
     note: 'ERP systems and IoT apps for industrial customers.',
@@ -36,7 +33,6 @@ export const CAREER_STOPS: readonly CareerStop[] = [
   {
     role: 'Technical Lead',
     company: 'Anaks R&D',
-    location: 'Bursa',
     period: 'Aug 2021 — Dec 2024',
     duration: '3 yrs 5 mos',
     note: 'Led OriginZero, an open-source low-code platform.',
@@ -45,7 +41,6 @@ export const CAREER_STOPS: readonly CareerStop[] = [
   {
     role: 'Senior Software Engineer',
     company: 'Borusan Logistics',
-    location: 'İstanbul',
     period: 'Dec 2024 — Apr 2026',
     duration: '1 yr 5 mos',
     note: 'Auction and Contract domains on a 10+ service platform.',
@@ -54,7 +49,6 @@ export const CAREER_STOPS: readonly CareerStop[] = [
   {
     role: 'Senior Software Engineer',
     company: 'TAV Technologies',
-    location: 'İstanbul',
     period: 'Jun 2026 — Present',
     duration: 'current role',
     note: 'Building Treva on a 40+ service microservices platform.',
