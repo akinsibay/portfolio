@@ -86,8 +86,10 @@
           <span class="project-icon" [style.--icon-url]="'url(' + project.iconUrl + ')'"></span>
         </span>
         <span class="card-domain">{{ project.domain }}</span>
+        @if (project.period) {
         <span class="meta-sep" aria-hidden="true">·</span>
         <span>{{ project.period }}</span>
+        }
       </div>
 
       <button type="button" class="dialog-close" (click)="closeDetails()" aria-label="Close project details">

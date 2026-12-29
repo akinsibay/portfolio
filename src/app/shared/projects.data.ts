@@ -21,7 +21,7 @@ export interface ProjectItem {
   domain: ProjectDomain;
   company: string;
   role: string;
-  period: string;
+  period?: string;
   /** One or two sentences; this is all the card shows. */
   summary: string;
   metrics?: ProjectMetric[];
@@ -206,6 +206,28 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     stack: ['.NET', 'Node.js', 'React', 'PostgreSQL', 'WebSocket'],
     iconUrl: '/icons/project-agri.svg',
     iconColor: '#2f9f63'
+  },
+  {
+    slug: 'assembly-line-tracking',
+    name: 'Assembly Line Visualization & Tracking System',
+    domain: 'Industrial Automation & IoT',
+    company: 'Renault Group',
+    role: 'Intern',
+    summary:
+      'A SCADA system for the Oyak Renault rear axle assembly line, with live station monitoring, diagnostics, and production analytics.',
+    metrics: [{ value: '17', label: 'stations monitored' }],
+    details: [
+      'Developed a SCADA system with real-time monitoring, diagnostics, and production analytics for 17 stations, from OP100 to OP260, and the kitting area.',
+      'Built live layout simulations that follow carrier flow, part references, and PLC and sensor states at each station.',
+      'Created interactive mechanical schematics that help teams locate and troubleshoot faults quickly.',
+      'Implemented shift-based cycle time reports with direct export to Microsoft Excel.',
+      'Added spare parts inventory tracking and historical alarm logging to help minimize line downtime.',
+      'Worked with PLC communication over TCP/IP and RS-485, and with production data in MSSQL.'
+    ],
+    stack: ['.NET Framework', 'C#', 'SCADA', 'PLC', 'MSSQL', 'TCP/IP', 'RS-485'],
+    links: [{ label: 'Watch the video', url: 'https://www.youtube.com/watch?v=X987cJf5pkM' }],
+    iconUrl: '/icons/project-assembly.svg',
+    iconColor: '#d4a72c'
   }
 ];
 
