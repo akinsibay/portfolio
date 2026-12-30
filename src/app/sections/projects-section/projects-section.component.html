@@ -26,7 +26,7 @@
 
     <ul class="project-grid" aria-label="Project list">
       @for (project of visibleProjects(); track project.slug) {
-      <li class="card project-card" [style.--icon-color]="project.iconColor">
+      <li class="card project-card" [style.--domain-color]="domainColor(project.domain)">
         <div class="card-head">
           <span class="project-icon-wrap" aria-hidden="true">
             <span class="project-icon" [style.--icon-url]="'url(' + project.iconUrl + ')'"></span>
@@ -79,7 +79,7 @@
 
 <dialog #detailDialog class="project-dialog" (close)="closeDetails()" (click)="onBackdropClick($event)">
   @if (openProject(); as project) {
-  <article class="dialog-inner" [style.--icon-color]="project.iconColor">
+  <article class="dialog-inner" [style.--domain-color]="domainColor(project.domain)">
     <header class="dialog-head">
       <div class="dialog-eyebrow">
         <span class="project-icon-wrap" aria-hidden="true">

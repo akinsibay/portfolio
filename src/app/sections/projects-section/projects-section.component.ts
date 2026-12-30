@@ -6,6 +6,7 @@ import {
   PROJECT_DOMAINS,
   ProjectDomain,
   ProjectItem,
+  domainColor,
   domainFromSlug,
   domainSlug,
   findProject,
@@ -55,6 +56,10 @@ export class ProjectsSectionComponent {
 
   protected domainSlug(domain: ProjectDomain): string {
     return domainSlug(domain);
+  }
+
+  protected domainColor(domain: ProjectDomain): string {
+    return domainColor(domain);
   }
 
   protected cardChips(project: ProjectItem): readonly string[] {

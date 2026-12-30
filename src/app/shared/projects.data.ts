@@ -30,7 +30,6 @@ export interface ProjectItem {
   stack: string[];
   links?: ProjectLink[];
   iconUrl: string;
-  iconColor: string;
   current?: boolean;
 }
 
@@ -82,8 +81,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Azure DevOps'
     ],
     links: [{ label: 'Visit Treva', url: 'https://www.trevaworld.com' }],
-    iconUrl: '/icons/project-treva.svg',
-    iconColor: '#4fb0c6'
+    iconUrl: '/icons/project-treva.svg'
   },
   {
     slug: 'digital-logistics-platform',
@@ -107,8 +105,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Contributed to migrating domain services from SQL Server to PostgreSQL to standardize the data platform.'
     ],
     stack: ['.NET', 'PostgreSQL', 'SQL Server', 'MongoDB', 'RabbitMQ', 'Redis', 'Docker', 'Azure DevOps'],
-    iconUrl: '/icons/project-logistics.svg',
-    iconColor: '#cf7d3b'
+    iconUrl: '/icons/project-logistics.svg'
   },
   {
     slug: 'originzero',
@@ -142,8 +139,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Docker'
     ],
     links: [{ label: 'Repository', url: 'https://github.com/originzero-io/originzero' }],
-    iconUrl: '/icons/project-workflow.svg',
-    iconColor: '#63bd42'
+    iconUrl: '/icons/project-workflow.svg'
   },
   {
     slug: 'erp-business-management',
@@ -163,8 +159,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Designed and developed IoT applications using Node.js, React, and MongoDB.'
     ],
     stack: ['.NET', 'React', 'Angular', 'Node.js', 'SQL Server', 'PostgreSQL', 'MongoDB'],
-    iconUrl: '/icons/project-erp.svg',
-    iconColor: '#9b8dd6'
+    iconUrl: '/icons/project-erp.svg'
   },
   {
     slug: 'production-tracking',
@@ -185,8 +180,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Delivered enterprise projects for clients including Tofaş, Ford Otosan, Accuride, Rözmaş, and Orhan Automotive.'
     ],
     stack: ['.NET', 'React', 'Node.js', 'Angular', 'SQL Server', 'PostgreSQL', 'RabbitMQ', 'Azure DevOps', 'WebSocket'],
-    iconUrl: '/icons/project-factory.svg',
-    iconColor: '#6fa0c9'
+    iconUrl: '/icons/project-factory.svg'
   },
   {
     slug: 'smart-agriculture',
@@ -204,8 +198,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       'Implemented real-time updates between the backend and user interface using WebSocket.'
     ],
     stack: ['.NET', 'Node.js', 'React', 'PostgreSQL', 'WebSocket'],
-    iconUrl: '/icons/project-agri.svg',
-    iconColor: '#2f9f63'
+    iconUrl: '/icons/project-agri.svg'
   },
   {
     slug: 'assembly-line-tracking',
@@ -226,8 +219,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     ],
     stack: ['.NET Framework', 'C#', 'SCADA', 'PLC', 'SQL Server', 'TCP/IP', 'RS-485'],
     links: [{ label: 'Watch the video', url: 'https://www.youtube.com/watch?v=X987cJf5pkM' }],
-    iconUrl: '/icons/project-assembly.svg',
-    iconColor: '#d4a72c'
+    iconUrl: '/icons/project-assembly.svg'
   }
 ];
 
@@ -247,6 +239,18 @@ const DOMAIN_SLUGS: Readonly<Record<ProjectDomain, string>> = {
   'Developer Tools': 'developer-tools',
   'ERP & Business': 'erp'
 };
+
+const DOMAIN_COLORS: Readonly<Record<ProjectDomain, string>> = {
+  'Aviation & Travel': '#4fb0c6',
+  Logistics: '#cf7d3b',
+  'Industrial Automation & IoT': '#d4a72c',
+  'Developer Tools': '#63bd42',
+  'ERP & Business': '#9b8dd6'
+};
+
+export function domainColor(domain: ProjectDomain): string {
+  return DOMAIN_COLORS[domain];
+}
 
 export function domainSlug(domain: ProjectDomain): string {
   return DOMAIN_SLUGS[domain];
