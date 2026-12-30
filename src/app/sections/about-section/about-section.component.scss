@@ -95,10 +95,41 @@
 @media (max-width: 1100px) {
   .hero {
     min-height: 0;
-    padding-bottom: var(--scene-height);
+    /* The top of the scene is empty sky, so the copy may reach into it. */
+    padding-bottom: calc(var(--scene-height) * 0.88);
   }
 
   .hero-copy {
     max-width: 44rem;
+  }
+}
+
+/* Keeps the four links on one row on most phones. */
+@media (max-width: 480px) {
+  .hero-links {
+    gap: 0.3rem;
+  }
+
+  .hero-links .btn {
+    gap: 0.35rem;
+    padding: 0 0.5rem;
+    font-size: 0.84rem;
+  }
+
+  .hero-links .btn img {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+@media (max-width: 400px) {
+  .hero-links {
+    gap: 0.25rem;
+  }
+
+  .hero-links .btn {
+    gap: 0.3rem;
+    padding: 0 0.4rem;
+    font-size: 0.78rem;
   }
 }
