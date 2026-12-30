@@ -49,8 +49,8 @@ export const PROJECT_DOMAINS: readonly ProjectDomain[] = [
   'Logistics',
   'Low-Code Tools',
   'ERP',
-  'Industrial Automation',
-  'Agriculture'
+  'Agriculture',
+  'Industrial Automation'
 ];
 
 export const PROJECT_LIST: readonly ProjectItem[] = [
@@ -226,6 +226,47 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     iconUrl: '/icons/project-erp.svg'
   },
   {
+    slug: 'smart-agriculture',
+    name: 'Smart Irrigation & Plant Feeding System',
+    domain: 'Agriculture',
+    company: 'APRA Engineering',
+    role: 'Software Engineer',
+    period: '2018 — 2020',
+    summary:
+      'A web-based IoT and automation system that waters and feeds plants in soilless farming, using the grower’s own programs and live sensor data.',
+    metrics: [{ value: '5+', label: 'customers' }],
+    about:
+      'A web application that waters and feeds plants automatically in soilless farming, also known as fertigation. It was used mostly by strawberry growers, whose plants grow in cocopeat instead of soil. Growers set the rules once, the system does the daily work, and they can follow and control everything from a computer or phone, without being in the field.',
+    features: [
+      {
+        title: 'Flexible irrigation programs',
+        text: 'Growers create as many programs as they need, with different days, times, durations, and repeats. For example, one long watering on Monday morning, two short ones in the afternoon, and none on Sunday. The system runs them through an automation device in the field, and each one can be turned on or off without deleting it.'
+      },
+      {
+        title: 'Automatic feeding',
+        text: 'Growers set the pH and EC (nutrient level) ranges they want. The system compares them with the measured values and adds the right amount of acid or fertilizer from the tanks.'
+      },
+      {
+        title: 'Live and past data',
+        text: 'Shows cocopeat moisture, temperature, light, pH, and EC in real time. Growers can also look back at old records to see what worked and what did not.'
+      },
+      {
+        title: 'Works without internet',
+        text: 'Watering and feeding continue even if the connection is lost. The internet is only needed to follow the system from outside.'
+      },
+      {
+        title: 'Alerts',
+        text: 'When a value is not normal, the system sends an email and a Telegram message to the people chosen by the user.'
+      }
+    ],
+    contribution: [
+      'I was the only developer on the project and built it end to end. I worked with our project manager and the field team. The main challenge was flexibility: watering and feeding change with the crop and the season, so growers had to be able to set everything themselves.',
+      'With the system, growers spent less time and labor, used less water and fertilizer, and got better crops. They could check their plants, and see if they had been watered, without going to the field.'
+    ],
+    stack: ['.NET', 'Node.js', 'React', 'PostgreSQL', 'MongoDB', 'WebSocket'],
+    iconUrl: '/icons/project-agri.svg'
+  },
+  {
     slug: 'production-tracking',
     name: 'Production & Quality Monitoring Systems',
     domain: 'Industrial Automation',
@@ -300,47 +341,6 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     ],
     stack: ['.NET', 'React', 'Siemens PLC', 'Image Processing'],
     iconUrl: '/icons/project-wheel.svg'
-  },
-  {
-    slug: 'smart-agriculture',
-    name: 'Smart Irrigation & Plant Feeding System',
-    domain: 'Agriculture',
-    company: 'APRA Engineering',
-    role: 'Software Engineer',
-    period: '2018 — 2020',
-    summary:
-      'A web-based IoT and automation system that waters and feeds plants in soilless farming, using the grower’s own programs and live sensor data.',
-    metrics: [{ value: '5+', label: 'customers' }],
-    about:
-      'A web application that waters and feeds plants automatically in soilless farming, also known as fertigation. It was used mostly by strawberry growers, whose plants grow in cocopeat instead of soil. Growers set the rules once, the system does the daily work, and they can follow and control everything from a computer or phone, without being in the field.',
-    features: [
-      {
-        title: 'Flexible irrigation programs',
-        text: 'Growers create as many programs as they need, with different days, times, durations, and repeats. For example, one long watering on Monday morning, two short ones in the afternoon, and none on Sunday. The system runs them through an automation device in the field, and each one can be turned on or off without deleting it.'
-      },
-      {
-        title: 'Automatic feeding',
-        text: 'Growers set the pH and EC (nutrient level) ranges they want. The system compares them with the measured values and adds the right amount of acid or fertilizer from the tanks.'
-      },
-      {
-        title: 'Live and past data',
-        text: 'Shows cocopeat moisture, temperature, light, pH, and EC in real time. Growers can also look back at old records to see what worked and what did not.'
-      },
-      {
-        title: 'Works without internet',
-        text: 'Watering and feeding continue even if the connection is lost. The internet is only needed to follow the system from outside.'
-      },
-      {
-        title: 'Alerts',
-        text: 'When a value is not normal, the system sends an email and a Telegram message to the people chosen by the user.'
-      }
-    ],
-    contribution: [
-      'I was the only developer on the project and built it end to end. I worked with our project manager and the field team. The main challenge was flexibility: watering and feeding change with the crop and the season, so growers had to be able to set everything themselves.',
-      'With the system, growers spent less time and labor, used less water and fertilizer, and got better crops. They could check their plants, and see if they had been watered, without going to the field.'
-    ],
-    stack: ['.NET', 'Node.js', 'React', 'PostgreSQL', 'MongoDB', 'WebSocket'],
-    iconUrl: '/icons/project-agri.svg'
   },
   {
     slug: 'assembly-line-tracking',
