@@ -170,6 +170,22 @@
   }
 }
 
+/* Both shrink towards the runway, so everything keeps standing on the ground. */
+@media (min-width: 1101px) {
+  .skyline,
+  .hills {
+    transform-origin: 1440px 773px;
+  }
+
+  .skyline {
+    transform: scale(0.86);
+  }
+
+  .hills {
+    transform: scaleY(0.86);
+  }
+}
+
 @media (max-width: 1100px) {
   :host {
     top: auto;

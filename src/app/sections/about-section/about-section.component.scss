@@ -7,7 +7,7 @@
   position: relative;
   overflow: hidden;
   /* The vw floor keeps the plane in frame when the scene scales up on wide screens. */
-  min-height: max(680px, calc(100vh - var(--nav-height)), 47vw);
+  min-height: max(680px, calc(100vh - var(--nav-height)), 42vw);
 }
 
 .hero-inner {
