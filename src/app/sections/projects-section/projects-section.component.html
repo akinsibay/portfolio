@@ -26,7 +26,7 @@
 
     <ul class="project-grid" aria-label="Project list">
       @for (project of visibleProjects(); track project.slug) {
-      <li class="card project-card" [style.--domain-color]="domainColor(project.domain)">
+      <li class="card project-card" [class.is-current]="project.current" [style.--domain-color]="domainColor(project.domain)">
         <div class="card-head">
           <span class="project-icon-wrap" aria-hidden="true">
             <span class="project-icon" [style.--icon-url]="'url(' + project.iconUrl + ')'"></span>
@@ -110,7 +110,7 @@
       }
     </p>
 
-    <p class="dialog-summary">{{ project.summary }}</p>
+    <p class="dialog-summary">{{ project.about }}</p>
 
     @if (project.metrics?.length) {
     <dl class="metric-row">
@@ -123,12 +123,17 @@
     </dl>
     }
 
-    <h4 class="dialog-subhead">What I did</h4>
+    <h4 class="dialog-subhead">{{ project.featuresHeading ?? 'Key features' }}</h4>
     <ul class="project-details">
-      @for (detail of project.details; track detail) {
-      <li>{{ detail }}</li>
+      @for (feature of project.features; track feature.title) {
+      <li><strong class="feature-title">{{ feature.title }}:</strong> {{ feature.text }}</li>
       }
     </ul>
+
+    <h4 class="dialog-subhead">My role</h4>
+    @for (paragraph of project.contribution; track paragraph) {
+    <p class="project-contribution">{{ paragraph }}</p>
+    }
 
     <h4 class="dialog-subhead">Tech stack</h4>
     <ul class="stack-list" aria-label="Full tech stack">
