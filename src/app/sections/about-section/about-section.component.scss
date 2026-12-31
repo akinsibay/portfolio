@@ -92,11 +92,21 @@
   padding: 0 0.8rem;
 }
 
+.hero-links .btn.is-icon-only {
+  width: 2.5rem;
+  padding: 0;
+}
+
+.hero-links .is-icon-only img {
+  width: 18px;
+  height: 18px;
+}
+
 @media (max-width: 1100px) {
   .hero {
     min-height: 0;
     /* The top of the scene is empty sky, so the copy may reach into it. */
-    padding-bottom: calc(var(--scene-height) * 0.88);
+    padding-bottom: calc(var(--scene-height) * 0.82);
   }
 
   .hero-copy {
@@ -104,32 +114,9 @@
   }
 }
 
-/* Keeps the four links on one row on most phones. */
+/* The skyline is smaller on phones, so the copy reaches further into the sky. */
 @media (max-width: 480px) {
-  .hero-links {
-    gap: 0.3rem;
-  }
-
-  .hero-links .btn {
-    gap: 0.35rem;
-    padding: 0 0.5rem;
-    font-size: 0.84rem;
-  }
-
-  .hero-links .btn img {
-    width: 14px;
-    height: 14px;
-  }
-}
-
-@media (max-width: 400px) {
-  .hero-links {
-    gap: 0.25rem;
-  }
-
-  .hero-links .btn {
-    gap: 0.3rem;
-    padding: 0 0.4rem;
-    font-size: 0.78rem;
+  .hero {
+    padding-bottom: calc(var(--scene-height) * 0.75);
   }
 }

@@ -5,7 +5,7 @@
     </div>
 
     <p class="section-description" appReveal="60">
-      Technologies I’ve used extensively to build and maintain production software.
+      Technologies and practices I’ve used extensively to build and maintain production software.
     </p>
 
     <div class="category-list" appReveal="100">
@@ -16,7 +16,9 @@
         <ul class="tech-list">
           @for (card of group.cards; track trackByName($index, card)) {
           <li class="tech-item" [style.--icon-color]="accent(card)">
+            @if (card.iconSlug) {
             <span class="tech-icon" [style.--icon-url]="'url(' + iconUrl(card) + ')'" aria-hidden="true"></span>
+            }
             <span>{{ card.name }}</span>
           </li>
           }

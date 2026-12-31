@@ -252,7 +252,8 @@
     position: relative;
     inset: auto;
     z-index: 2;
-    grid-template-columns: minmax(0, 1fr);
+    display: flex;
+    flex-direction: column-reverse;
     gap: 0.7rem;
   }
 
@@ -286,6 +287,11 @@
 
   .card-duration {
     flex-basis: auto;
+  }
+
+  /* The newest role comes first here, so the earlier one is below it, not above. */
+  .promo-mark {
+    display: none;
   }
 
   .node {

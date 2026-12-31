@@ -78,7 +78,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       },
       {
         title: 'Provider integrations',
-        text: 'Connects to 9 outside providers, so travelers can book different services in the same way.'
+        text: 'Connects to 9 third-party providers, so travelers can book different services in the same way.'
       },
       {
         title: 'Online payment',
@@ -86,7 +86,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       },
       {
         title: 'Microservices architecture',
-        text: '40+ services that communicate through events with RabbitMQ. The Inbox and Outbox patterns make sure no message is lost or processed twice, and Redis keeps responses fast.'
+        text: '40+ services that communicate through events with RabbitMQ. Inbox and Outbox patterns improve message delivery reliability and support idempotent processing, while Redis keeps responses fast.'
       }
     ],
     contribution: [
@@ -122,7 +122,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     period: '2024 — 2026',
     summary:
       'A platform that brings together companies with goods to move and carriers with trucks, and follows the whole logistics process from start to finish.',
-    metrics: [{ value: '12', label: 'microservices' }],
+    metrics: [{ value: '10+', label: 'microservices' }],
     about:
       'A platform that follows logistics operations from start to finish and is used by cargo owners, truck owners, and agencies. Companies with goods find a truck, and truck owners find a load. The goal of the project was to move eTA, a well-known platform in the sector, to a modern microservices architecture.',
     features: [
@@ -137,12 +137,12 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       { title: 'Contract management', text: 'Contracts for all customer types are kept and managed in one place.' },
       {
         title: 'Microservices architecture',
-        text: '12 services split by business area, behind an API gateway. They communicate through events with RabbitMQ, and the Outbox and Saga patterns keep data consistent between them.'
+        text: '10+ services split by business area, behind an API gateway. They communicate through events with RabbitMQ, and the Outbox and Saga patterns keep data consistent between them.'
       }
     ],
     contribution: [
       'I was a backend developer on the auction and contract services, building new features with the analysis and business teams. We used DDD, Clean Architecture, and CQRS with MediatR, along with EF Core and distributed caching with Redis. Unit and integration tests and CI/CD pipelines in Azure DevOps supported our releases.',
-      'I also handled the move of our services from SQL Server to PostgreSQL on my own.'
+      'I also independently migrated our services from SQL Server to PostgreSQL.'
     ],
     stack: ['.NET', 'PostgreSQL', 'SQL Server', 'MongoDB', 'RabbitMQ', 'Redis', 'EF Core', 'MediatR', 'Docker', 'Azure DevOps'],
     iconUrl: '/icons/project-logistics.svg'
@@ -175,7 +175,7 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
       { title: 'Workspaces and permissions', text: 'Access can be set per project, workflow, and device.' }
     ],
     contribution: [
-      'I started OriginZero from scratch, designed its architecture, and wrote most of the code, from the editor to the engine that runs the workflows. As it grew, I led a team of up to five and took part in technical hiring.',
+      'I started OriginZero from scratch, designed its architecture, and wrote most of the code, from the editor to the workflow execution engine. As it grew, I led a team of up to five and took part in technical hiring.',
       'OriginZero was also meant to run on hardware. At Anaks we were developing our own programmable automation device, similar to a PLC, and I worked with the embedded team on bringing OriginZero to it, so that field devices could be programmed by drawing a workflow. The device stayed at the prototype stage.'
     ],
     stack: [
@@ -234,7 +234,6 @@ export const PROJECT_LIST: readonly ProjectItem[] = [
     period: '2018 — 2020',
     summary:
       'A web-based IoT and automation system that waters and feeds plants in soilless farming, using the grower’s own programs and live sensor data.',
-    metrics: [{ value: '5+', label: 'customers' }],
     about:
       'A web application that waters and feeds plants automatically in soilless farming, also known as fertigation. It was used mostly by strawberry growers, whose plants grow in cocopeat instead of soil. Growers set the rules once, the system does the daily work, and they can follow and control everything from a computer or phone, without being in the field.',
     features: [

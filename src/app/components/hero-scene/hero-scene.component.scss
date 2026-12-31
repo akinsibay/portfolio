@@ -53,6 +53,30 @@
   fill: #cdc3f7;
 }
 
+.pane {
+  fill: #dcecee;
+}
+
+.leaf {
+  fill: #5fa85a;
+}
+
+.crop,
+.frame {
+  fill: none;
+  stroke-linejoin: round;
+}
+
+.crop {
+  stroke: #3f7f45;
+  stroke-width: 3;
+}
+
+.frame {
+  stroke: #104e5a;
+  stroke-width: 4;
+}
+
 .livery {
   fill: #0e5a68;
 }
@@ -155,6 +179,18 @@
     fill: #1b6473;
   }
 
+  .pane {
+    fill: #45656c;
+  }
+
+  .leaf {
+    fill: #7cc474;
+  }
+
+  .frame {
+    stroke: #1b6473;
+  }
+
   .livery {
     fill: #ef8a5f;
   }
@@ -171,18 +207,23 @@
 }
 
 /* Both shrink towards the runway, so everything keeps standing on the ground. */
-@media (min-width: 1101px) {
-  .skyline,
-  .hills {
-    transform-origin: 1440px 773px;
-  }
+.skyline,
+.hills {
+  transform-origin: 1440px 773px;
+}
 
+.skyline {
+  transform: scale(0.82);
+}
+
+.hills {
+  transform: scaleY(0.82);
+}
+
+/* Phones crop the left of the scene; the smaller skyline keeps the greenhouse in frame. */
+@media (max-width: 480px) {
   .skyline {
-    transform: scale(0.86);
-  }
-
-  .hills {
-    transform: scaleY(0.86);
+    transform: scale(0.76);
   }
 }
 

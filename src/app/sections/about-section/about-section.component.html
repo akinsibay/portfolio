@@ -14,25 +14,28 @@
 
     <div class="hero-copy">
       <p class="about-body about-body-primary">
-        I build distributed, microservices-based systems with modern
-        <span class="tech-dotnet">.NET</span> and
+        I design and build distributed systems with modern <span class="tech-dotnet">.NET</span> and
         <span class="tech-javascript">JavaScript</span> technologies, across aviation &amp; travel, logistics, and
         industrial automation.
       </p>
       <p class="about-body">
-        I own features end to end, from backend services to the interface, with a focus on clean architecture and
-        long-term maintainability. AI-assisted workflows help me deliver faster without lowering the quality bar.
+        I take ownership end to end, from the first design decisions to production, with a focus on software
+        architecture and long-term maintainability. AI-assisted workflows help me deliver faster without lowering the
+        quality bar.
       </p>
     </div>
 
       <nav class="hero-links" aria-label="Profile links">
         @for (link of links; track link.href) {
         <a class="btn" [class.btn-primary]="link.label === 'View CV'" [class.btn-secondary]="link.label !== 'View CV'"
-          [class.resume-pill]="link.label === 'View CV'" [href]="link.href"
+          [class.resume-pill]="link.label === 'View CV'" [class.is-icon-only]="link.label !== 'View CV'"
+          [href]="link.href" [attr.title]="link.label !== 'View CV' ? link.label : null"
           [attr.target]="link.external ? '_blank' : null" [attr.rel]="link.external ? 'noreferrer' : null"
           [attr.aria-label]="link.label">
           <img [src]="iconUrl(link.iconSlug, link.iconUrl)" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          @if (link.label === 'View CV') {
           <span>{{ link.label }}</span>
+          }
         </a>
         }
       </nav>

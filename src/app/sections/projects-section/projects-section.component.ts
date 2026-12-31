@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router } from '@angular/router';
+import { filter, map } from 'rxjs';
 import { RevealDirective } from '../../shared/reveal.directive';
 import {
   PROJECT_DOMAINS,
@@ -31,11 +32,18 @@ export class ProjectsSectionComponent {
 
   /* The URL is the single source of truth, so back/forward and shared links both work. */
   private readonly params = toSignal(this.route.queryParamMap);
+  private readonly projectSlug = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map(() => this.route.snapshot.firstChild?.paramMap.get('slug') ?? null)
+    ),
+    { initialValue: null }
+  );
 
   protected readonly domains = PROJECT_DOMAINS;
   protected readonly activeDomain = computed(() => domainFromSlug(this.params()?.get('domain') ?? null));
   protected readonly visibleProjects = computed(() => projectsInDomain(this.activeDomain()));
-  protected readonly openProject = computed(() => findProject(this.params()?.get('project') ?? null));
+  protected readonly openProject = computed(() => findProject(this.projectSlug()));
 
   constructor() {
     effect(() => {
@@ -47,6 +55,7 @@ export class ProjectsSectionComponent {
       }
 
       if (project && !dialog.open) {
+        this.showProjectsBehindDirectLink();
         dialog.showModal();
       } else if (!project && dialog.open) {
         dialog.close();
@@ -80,11 +89,14 @@ export class ProjectsSectionComponent {
   }
 
   protected openDetails(project: ProjectItem): void {
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { project: project.slug },
-      queryParamsHandling: 'merge'
-    });
+    void this.router.navigate(['/projects', project.slug], { queryParamsHandling: 'preserve' });
+  }
+
+  /** A visitor who arrives on a project address should land on the projects after closing it. */
+  private showProjectsBehindDirectLink(): void {
+    if (!this.router.lastSuccessfulNavigation()?.previousNavigation) {
+      document.getElementById('projects')?.scrollIntoView({ behavior: 'instant' });
+    }
   }
 
   /** A click that lands on the dialog element itself came from the backdrop. */
@@ -99,10 +111,6 @@ export class ProjectsSectionComponent {
       return;
     }
 
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { project: null },
-      queryParamsHandling: 'merge'
-    });
+    void this.router.navigate(['/'], { queryParamsHandling: 'preserve' });
   }
 }

@@ -4,9 +4,9 @@ import { ThemeService } from '../../shared/theme.service';
 
 interface TechCard {
   name: string;
-  iconSlug: string;
+  iconSlug?: string;
   group: string;
-  accent: string;
+  accent?: string;
   /** Replaces accents that disappear on the dark surface. */
   accentDark?: string;
 }
@@ -39,6 +39,14 @@ export class ExpertiseSectionComponent {
     { name: 'TypeScript', iconSlug: 'typescript', group: 'Backend', accent: '#3178c6' },
     { name: 'RabbitMQ', iconSlug: 'rabbitmq', group: 'Backend', accent: '#ff6600' },
     { name: 'Redis', iconSlug: 'redis', group: 'Backend', accent: '#dc382d' },
+    { name: 'Microservices', group: 'Software Architecture' },
+    { name: 'Clean Architecture', group: 'Software Architecture' },
+    { name: 'Event-Driven Architecture', group: 'Software Architecture' },
+    { name: 'Domain-Driven Design', group: 'Software Architecture' },
+    { name: 'CQRS', group: 'Software Architecture' },
+    { name: 'Saga Pattern', group: 'Software Architecture' },
+    { name: 'Resilience Patterns', group: 'Software Architecture' },
+    { name: 'Distributed Caching', group: 'Software Architecture' },
     { name: 'React', iconSlug: 'react', group: 'Frontend', accent: '#149eca' },
     { name: 'Angular', iconSlug: 'angular', group: 'Frontend', accent: '#dd0031' },
     { name: 'JavaScript', iconSlug: 'javascript', group: 'Frontend', accent: '#c9a800' },
@@ -49,10 +57,8 @@ export class ExpertiseSectionComponent {
       group: 'Databases',
       accent: '#cc2927'
     },
-    { name: 'MySQL', iconSlug: 'mysql', group: 'Databases', accent: '#33658a', accentDark: '#6ea6cc' },
     { name: 'MongoDB', iconSlug: 'mongodb', group: 'Databases', accent: '#47a248' },
     { name: 'Docker', iconSlug: 'docker', group: 'DevOps', accent: '#2496ed' },
-    { name: 'Jenkins', iconSlug: 'jenkins', group: 'DevOps', accent: '#d33833', accentDark: '#ec6a66' },
     {
       name: 'Azure DevOps',
       iconSlug: 'azuredevops',
@@ -90,6 +96,7 @@ export class ExpertiseSectionComponent {
 
   protected readonly groupOrder: string[] = [
     'Backend',
+    'Software Architecture',
     'Frontend',
     'Databases',
     'DevOps',
@@ -97,7 +104,7 @@ export class ExpertiseSectionComponent {
     'AI-Assisted Engineering'
   ];
 
-  protected accent(card: TechCard): string {
+  protected accent(card: TechCard): string | undefined {
     return this.theme() === 'dark' ? (card.accentDark ?? card.accent) : card.accent;
   }
 
